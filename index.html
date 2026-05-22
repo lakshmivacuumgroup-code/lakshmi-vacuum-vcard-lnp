@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>L. N. Prasad — vCard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.6.0/dist/tabler-icons.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+  /* ── Custom Denmark Font ── */
+  @font-face {
+    font-family: 'Denmark';
+    src: url('fonts/Denmark.ttf') format('truetype'); /* Ensure your font file is in the 'fonts' folder */
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #EFECE6; /* Outer off-white */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 1rem;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Animations ── */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes expandWidth {
+    from { width: 0; }
+    to { width: 36px; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .vc-card {
+    width: 100%;
+    max-width: 420px;
+    background: #FAFAF8; /* Premium off-white card */
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    position: relative;
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.01),
+      0 8px 20px rgba(0,0,0,0.04),
+      0 30px 60px rgba(0,0,0,0.06);
+  }
+
+  /* ── Header ── */
+  .vc-header {
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vc-logo-zone {
+    width: 96px;
+    height: 96px;
+    border-radius: 18px;
+    border: 1px solid #E8E5DF;
+    background: #FFFFFF;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px; /* Adds a nice white border around the logo automatically */
+
+    opacity: 0;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  }
+  .vc-logo-zone:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  }
+
+  .vc-logo-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Keeps your logo perfectly scaled inside */
+  }
+
+  .vc-company {
+    font-family: 'Denmark', 'Inter', sans-serif; /* Fallback added */
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #8C7B62; /* Muted professional gold */
+    margin-bottom: 0.75rem;
+
+    opacity: 0;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  }
+
+  .vc-name-block {
+    opacity: 0;
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  }
+
+  .vc-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 600;
+    color: #1C1C1C;
+    line-height: 1.1;
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.5px;
+  }
+
+  .vc-accent-line {
+    height: 3px;
+    width: 36px;
+    background: #1C1C1C;
+    border-radius: 2px;
+    margin-bottom: 0.75rem;
+    animation: expandWidth 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.8s backwards;
+  }
+
+  .vc-desig {
+    font-family: 'Denmark', 'Inter', sans-serif; /* Fallback added */
+    font-size: 12px;
+    font-weight: 600;
+    color: #6B6560;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vc-desig i { font-size: 16px; color: #8C7B62; }
+
+  /* ── Body / Bento Grid ── */
+  .vc-body {
+    padding: 0 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vc-cell {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 14px 16px;
+    position: relative;
+    border: 1px solid #F2F0EC;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+    display: flex;
+    align-items: center; /* Perfectly centers icon with text */
+    gap: 14px;
+
+    opacity: 0;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .vc-cell:nth-child(1) { animation-delay: 0.5s; }
+  .vc-cell:nth-child(2) { animation-delay: 0.6s; }
+  .vc-cell:nth-child(3) { animation-delay: 0.7s; }
+  .vc-cell:nth-child(4) { animation-delay: 0.8s; }
+  .vc-cell:nth-child(5) { animation-delay: 0.9s; }
+
+  .vc-cell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+    border-color: #E2E0DC;
+  }
+
+  .vc-cell-icon {
+    width: 40px;
+    height: 40px;
+    background: #FAFAF8;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+  .vc-cell:hover .vc-cell-icon {
+    background: #1C1C1C;
+  }
+  .vc-cell-icon i {
+    font-size: 20px;
+    color: #8C7B62;
+    transition: color 0.3s;
+  }
+  .vc-cell:hover .vc-cell-icon i {
+    color: #FFFFFF;
+  }
+
+  .vc-cell-content {
+    flex: 1;
+    min-width: 0; /* Prevents flex overflow */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Vertically centers text */
+  }
+
+  .vc-cell-label {
+    font-family: 'Denmark', 'Inter', sans-serif; /* Fallback added */
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #9A928A;
+    margin: 0 0 4px;
+    font-weight: 700;
+  }
+
+  .vc-cell-value {
+    font-size: 14.5px;
+    color: #1C1C1C;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.2;
+    white-space: nowrap; /* Forces one line for email/text */
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vc-cell-value.address {
+    white-space: normal; /* Allows address to wrap cleanly */
+    line-height: 1.4;
+  }
+
+  .vc-cell-value a {
+    color: #1C1C1C;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .vc-cell-value a:hover {
+    color: #8C7B62;
+  }
+
+  /* ── Footer ── */
+  .vc-footer {
+    padding: 1.25rem 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+
+    opacity: 0;
+    animation: fadeIn 0.8s ease 1s forwards;
+  }
+
+  .vc-action-btn {
+    padding: 14px 12px;
+    border-radius: 12px;
+    border: 1px solid #E8E5DF;
+    background: #F9F8F6; /* Slightly off-white so it differs from the cells */
+    font-family: 'Denmark', 'Inter', sans-serif; /* Fallback added */
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #4A4540;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vc-action-btn:hover {
+    background: #1C1C1C;
+    color: #FFFFFF;
+    border-color: #1C1C1C;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  .vc-action-btn:active {
+    transform: scale(0.95);
+  }
+  .vc-action-btn i { font-size: 18px; }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background: #1C1C1C;
+    color: #FFFFFF;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 100;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="vc-card" id="vcard">
+
+  <!-- Header -->
+  <div class="vc-header">
+
+    <!-- Direct Logo Image -->
+    <div class="vc-logo-zone">
+      <img src="image/logo.png" alt="Lakshmi Vacuum Group Logo" class="vc-logo-img">
+    </div>
+
+    <p class="vc-company">Lakshmi Vacuum Group</p>
+
+    <div class="vc-name-block">
+      <h1 class="vc-name">L. N. Prasad</h1>
+      <div class="vc-accent-line"></div>
+      <p class="vc-desig"><i class="ti ti-binary-tree-2" aria-hidden="true"></i> Managing Director</p>
+    </div>
+  </div>
+
+  <!-- Bento Grid Body -->
+  <div class="vc-body">
+    <div class="vc-cell">
+      <div class="vc-cell-icon"><i class="ti ti-phone" aria-hidden="true"></i></div>
+      <div class="vc-cell-content">
+        <p class="vc-cell-label">Mobile</p>
+        <p class="vc-cell-value"><a href="tel:+919243425001">+91 92434 25001</a></p>
+      </div>
+    </div>
+
+    <div class="vc-cell">
+      <div class="vc-cell-icon"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+      <div class="vc-cell-content">
+        <p class="vc-cell-label">WhatsApp</p>
+        <p class="vc-cell-value"><a href="https://wa.me/919243425001" target="_blank">+91 92434 25001</a></p>
+      </div>
+    </div>
+
+    <div class="vc-cell">
+      <div class="vc-cell-icon"><i class="ti ti-mail" aria-hidden="true"></i></div>
+      <div class="vc-cell-content">
+        <p class="vc-cell-label">Email</p>
+        <p class="vc-cell-value"><a href="mailto:prasad@lakshmivacuum.com">prasad@lakshmivacuum.com</a></p>
+      </div>
+    </div>
+
+    <div class="vc-cell">
+      <div class="vc-cell-icon"><i class="ti ti-world" aria-hidden="true"></i></div>
+      <div class="vc-cell-content">
+        <p class="vc-cell-label">Website</p>
+        <p class="vc-cell-value"><a href="https://www.lakshmivacuum.com" target="_blank">lakshmivacuum.com</a></p>
+      </div>
+    </div>
+
+    <div class="vc-cell">
+      <div class="vc-cell-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+      <div class="vc-cell-content">
+        <p class="vc-cell-label">Address</p>
+        <p class="vc-cell-value address">Bldg 14, MS Industrial Complex, Sub-Registrar Office No. 3, B 05, VITC, 4th Cross, 2nd Stage, Peenya, Bengaluru, Karnataka 560058</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="vc-footer">
+    <a class="vc-action-btn" href="tel:+919243425001">
+      <i class="ti ti-phone-call" aria-hidden="true"></i> Call
+    </a>
+    <a class="vc-action-btn" href="https://wa.me/919243425001" target="_blank">
+      <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> WhatsApp
+    </a>
+    <a class="vc-action-btn" href="mailto:prasad@lakshmivacuum.com">
+      <i class="ti ti-send" aria-hidden="true"></i> Email
+    </a>
+    <button class="vc-action-btn" id="saveBtn">
+      <i class="ti ti-download" aria-hidden="true"></i> Save
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const saveBtn = document.getElementById('saveBtn');
+  const toast = document.getElementById('toast');
+
+  saveBtn.addEventListener('click', function() {
+    const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:L. N. Prasad\nTITLE:Managing Director\nORG:Lakshmi Vacuum Group\nTEL;TYPE=CELL:+919243425001\nEMAIL:prasad@lakshmivacuum.com\nURL:https://www.lakshmivacuum.com\nADR:;;Building 14, MS Industrial Complex, Peenya;Bengaluru;Karnataka;560058;India\nEND:VCARD`;
+    const blob = new Blob([vcard], { type: 'text/vcard' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'LNPrasad_LakshmiVacuumGroup.vcf';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Contact saved to your device');
+  });
+
+  function showToast(msg) {
+    toast.innerHTML = '<i class="ti ti-circle-check" style="font-size:16px"></i> ' + msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+</script>
+
+</body>
+</html>
